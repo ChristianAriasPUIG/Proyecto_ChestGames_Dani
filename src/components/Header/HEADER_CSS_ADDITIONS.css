@@ -1,0 +1,307 @@
+/**
+ * Suggested Header.css additions for cart badge and popover improvements
+ * Add these styles to your existing Header.css file
+ */
+
+/* ============================================================================
+   CART BADGE STYLING
+   ============================================================================ */
+
+.cart-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 100;
+  animation: badgePulse 0.3s ease-out;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+  border: 2px solid white;
+}
+
+@keyframes badgePulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cart-badge.updated {
+  animation: badgeJump 0.4s ease-out;
+}
+
+@keyframes badgeJump {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(1.3) scaleY(0.8);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+/* Hover effect for cart icon */
+.cart-container .icon:hover {
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+/* Mobile responsiveness for cart badge */
+@media (max-width: 480px) {
+  .cart-badge {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    top: -4px;
+    right: -4px;
+  }
+}
+
+/* ============================================================================
+   POPOVER TRIGGER ANIMATION
+   ============================================================================ */
+
+.cart-container.popover-open .icon {
+  transform: scale(0.95);
+  transition: transform 0.2s ease;
+}
+
+/* ============================================================================
+   CART ICON ACTIVE STATE
+   ============================================================================ */
+
+.cart-icon-active {
+  color: #2ecc71;
+  transition: color 0.3s ease;
+}
+
+/* ============================================================================
+   OPTIONAL: Floating action button style for mobile
+   ============================================================================ */
+
+.cart-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 50;
+  transition: all 0.3s ease;
+}
+
+.cart-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.cart-fab:active {
+  transform: scale(0.95);
+}
+
+.cart-fab .icon {
+  color: white;
+  width: 28px;
+  height: 28px;
+}
+
+.cart-fab .cart-badge {
+  top: -12px;
+  right: -12px;
+}
+
+/* Mobile only */
+@media (max-width: 640px) {
+  .cart-fab {
+    display: flex;
+  }
+}
+
+/* Desktop hide */
+@media (min-width: 641px) {
+  .cart-fab {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   QUANTITY CONTROLS STYLING
+   ============================================================================ */
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.quantity-controls button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  color: #666;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.quantity-controls button:hover:not(:disabled) {
+  background: #e5e5e5;
+  color: #1a1a1a;
+}
+
+.quantity-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.quantity-controls span {
+  min-width: 30px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ============================================================================
+   TRANSITION & ANIMATION HELPERS
+   ============================================================================ */
+
+.cart-item-enter {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cart-item-exit {
+  animation: slideOutRight 0.2s ease-in;
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+/* ============================================================================
+   POPOVER POSITION ADJUSTMENTS FOR DIFFERENT LAYOUTS
+   ============================================================================ */
+
+/* Right-aligned popover (default) */
+.cart-popover-right {
+  right: 0;
+  left: auto;
+}
+
+/* Centered popover (for mobile) */
+@media (max-width: 768px) {
+  .cart-popover {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================================================
+   ACCESSIBILITY FOCUS STATES
+   ============================================================================ */
+
+.cart-icon:focus-visible {
+  outline: 2px solid #2ecc71;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.cart-btn-primary:focus-visible,
+.cart-btn-secondary:focus-visible {
+  outline: 2px solid #2ecc71;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   DARK MODE SUPPORT (Optional)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .cart-badge {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  }
+
+  .quantity-controls {
+    background: #2a2a2a;
+  }
+
+  .quantity-controls button {
+    color: #aaa;
+  }
+
+  .quantity-controls button:hover:not(:disabled) {
+    background: #3a3a3a;
+    color: #fff;
+  }
+
+  .cart-icon:hover {
+    color: #2ecc71;
+  }
+}
+
+/* ============================================================================
+   PRINT STYLES (Optional)
+   ============================================================================ */
+
+@media print {
+  .cart-container,
+  .cart-popover {
+    display: none;
+  }
+}

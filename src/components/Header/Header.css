@@ -1,0 +1,476 @@
+/* Toolbar */
+.toolbar {
+  --min-height: 60px; /* Ajusta la altura que quieras */
+  --background: transparent;
+  --ion-toolbar-background: transparent;
+  --border-color: transparent;
+  box-shadow: none;
+  padding: 0 16px;
+  overflow: visible !important;
+}
+
+.hamburger {
+  display: none; /* Oculto por defecto, se muestra en mobile */
+}
+
+/* Contenedor principal */
+.header-container {
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.header-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* altura del header */
+  height: 60px;  /* Cambia este valor a la altura deseada */
+}
+
+/* Logo */
+.logo {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+/* Título */
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  cursor: pointer;
+  margin-top: 9px;
+  margin-left: 20px;
+}
+
+/* Navegación */
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 30px;
+  margin-left: 30px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Acciones derecha */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: auto;
+}
+
+/* Iconos */
+.icon {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  color: #ffffff;
+  transition: color 0.2s ease;
+}
+
+/* Icono de usuario (cuando está autenticado) */
+.user-icon {
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+}
+
+.icon:hover {
+  color: black;
+}
+
+/* Contenedor del carrito */
+.cart-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Dropdown del carrito */
+.cart-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: rgba(0, 0, 0, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 10px;
+  min-width: 320px;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  animation: slideDown 0.3s ease;
+}
+
+.cart-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.cart-empty-image {
+  width: 120px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.cart-dropdown h2 {
+  color: white;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cart-dropdown p {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.cart-dropdown .boton-carrito {
+  margin-top: 10px;
+  background: white !important;
+  color: black !important;
+  padding: 10px 20px !important;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.cart-dropdown .boton-carrito:hover {
+  background: #e0e0e0 !important;
+}
+
+/* Botones base */
+.btn {
+  border-radius: 4px;
+  font-weight: 500;
+  padding: 9px 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Botón transparente */
+.btn-outline {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-outline:hover {
+  background: #9c9c9c;
+}
+
+/* Botón primario */
+.btn-primary {
+  background: black;
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #9c9c9c;
+}
+
+.nav-list li:hover {
+  color: #000000;
+}
+
+.title:hover {
+  color: #000000;
+}
+
+/* ============================= */
+/* BARRA DE BÚSQUEDA EXPANDIDA */
+/* ============================= */
+.search-bar-expanded {
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(20px);
+  padding: 20px 16px;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: slideDown 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 25px;
+  padding: 10px 16px;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.search-input-icon {
+  width: 20px;
+  height: 20px;
+  color: #666;
+}
+
+.search-input-field {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #000;
+  background: transparent;
+}
+
+.search-input-field::placeholder {
+  color: #999;
+}
+
+.close-search-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.close-search-btn:hover {
+  color: #000;
+}
+
+/* Filtros */
+.filters-wrapper {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.filter-btn.active {
+  background-color: white;
+  color: #000000;
+  border-color: white;
+  font-weight: 600;
+}
+
+/* ============================= */
+/* RESPONSIVE - MOBILE */
+/* ============================= */
+@media (max-width: 768px) {
+
+  .header-container {
+    margin: 0 auto;        /* quitar los 190px */
+    justify-content: space-between;
+  }
+
+  /* Reducir espacio entre iconos */
+  .actions {
+    gap: 15px;
+  }
+
+  /* Ajustar tamaño título */
+  .title {
+    font-size: 18px;
+    margin-left: 10px;
+  }
+
+  /* Ajustar logo */
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Ocultar navegación y botones originales */
+  .nav-list,
+  .btn {
+    display: none;
+  }
+
+  /* Mostrar hamburguesa */
+  .hamburger {
+    display: block;
+    margin-left: 10px;
+    width: 25px;
+    height: 19px;
+    cursor: pointer;
+  }
+
+  /* Drawer mobile */
+  .mobile-menu {
+    position: absolute;
+    top: 60px; /* debajo del header */
+    right: 0;
+    width: 220px;
+    background: rgba(0,0,0,0.95);
+    color: white;
+    padding: 15px 0;
+    border-radius: 0 0 0 8px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mobile-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mobile-menu li {
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .mobile-menu li:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* Botones dentro del menú */
+  .mobile-menu .mobile-btn {
+    display: block;
+    width: 90%;
+    margin: 5px auto;
+    padding: 10px 0;
+    text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-menu .mobile-btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+  }
+
+  .mobile-menu .mobile-btn-outline:hover {
+    background: white;
+    color: black;
+  }
+
+  .mobile-menu .mobile-btn-primary {
+    background: black;
+    color: white;
+  }
+
+  .mobile-menu .mobile-btn-primary:hover {
+    background: #9c9c9c;
+  }
+
+  /* Search bar responsive - MOBILE */
+  .search-bar-expanded {
+    top: 60px;
+    padding: 12px 12px;
+  }
+
+  .search-content {
+    gap: 10px;
+  }
+
+  .search-input-wrapper {
+    padding: 8px 12px;
+  }
+
+  .search-input-field {
+    font-size: 14px;
+  }
+
+  .filters-wrapper {
+    gap: 6px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 0 8px;
+  }
+
+  .filter-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+/* ============================= */
+/* RESPONSIVE - TABLET */
+/* ============================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .search-bar-expanded {
+    padding: 16px 12px;
+  }
+
+  .search-content {
+    gap: 10px;
+  }
+
+  .filters-wrapper {
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+}
